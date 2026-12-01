@@ -1,6 +1,6 @@
 services:
   indyscan-proxy:
-    image: traefik:3.5
+    image: traefik:3.8.0
     container_name: traefik
     restart: unless-stopped
     security_opt:

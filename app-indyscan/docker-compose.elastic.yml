@@ -9,12 +9,16 @@ services:
   indyscan-elasticsearch:
     image: ${INDYSCAN_ELASTICSEARCH_IMAGE:-docker.elastic.co/elasticsearch/elasticsearch:7.6.1}
     container_name: indyscan-elasticsearch
+    cpus: 1.5
+    cpu_shares: 256
     logging: *es-logging
     networks:
       - esnet
     environment:
       - xpack.security.enabled=false
       - discovery.type=single-node
+      - node.processors=2
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
     # ulimits:
     #   memlock:
     #     soft: -1
